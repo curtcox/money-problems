@@ -176,7 +176,7 @@ every episode (`production/credits.py`) shows it. Keep all of them in agreement.
 ## Files
 
 - `AGENTS.md` – orientation for AI agents and new collaborators (`CLAUDE.md` loads it).
-- `STATUS.md` – what is done, what remains, decisions and the work log.
+- `TASKS.md` – what is done and what remains; `docs/decisions.md` and `docs/work-log.md`.
 - `episodes/` – the scripts.
 - `series-bible.md` – the series plan, recurring visuals, house style and per-episode briefs.
 - `snippets/epNN/` – one Python file per QR code, with its recorded output (`.out`).

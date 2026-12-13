@@ -22,7 +22,7 @@ to regenerate anyway). Each run measures every segment and updates
 build/narration/durations.json, which the production scenes use for their timing.
 
 Generating audio spends ElevenLabs credits on the director's account: confirm the voice and get
-the director's go-ahead before running it without --dry-run (see STATUS.md).
+the director's go-ahead before running it without --dry-run (see TASKS.md).
 """
 import base64
 import hashlib

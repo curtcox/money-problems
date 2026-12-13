@@ -15,8 +15,8 @@ Community. Curt Cox directs; Claude writes scripts and code samples.
 
 ## Read in this order
 
-1. [STATUS.md](STATUS.md) – what is done, what remains, and the work log. **Read before
-   starting; update before finishing** (see "Leaving the repo tidy" below).
+1. [TASKS.md](TASKS.md) – what is done and what remains (see "Work tracking" below).
+   Decisions are in [docs/decisions.md](docs/decisions.md).
 2. [README.md](README.md) – audience, script format ("Reading a script"), voice, visual
    language, QR workflow, production pipeline, disclosure text.
 3. [series-bible.md](series-bible.md) – the arc, recurring visuals, house style, snippet
@@ -77,7 +77,7 @@ only when you need upload status, not as a routine check.
 - **A snippet's bytes are its QR code.** Changing one byte changes its CID and URL. After
   editing a snippet: `--record` that episode, read the new output, update any script text
   that quotes it, run `node tools/qr-links.mjs`, and commit all of it together. Once QR
-  codes have been uploaded or rendered into video (see STATUS.md), don't change a snippet
+  codes have been uploaded or rendered into video (`^qr-upload` in TASKS.md), don't change a snippet
   without the director's say-so.
 - **Snippet header** is exactly `# Money Problems · qNN-MM · Title`; the QR caption in the
   script must use the same title.
@@ -100,7 +100,7 @@ Each episode ends with **Fact check before recording**. An item is open until so
 confirms it. When you confirm one, keep the item and append
 ` ✓ Confirmed YYYY-MM-DD: <source or command>.` to it. If the claim was wrong, fix the
 script (and snippet if needed) and say so in the same note. Recount open items for
-STATUS.md with:
+the table in TASKS.md with:
 
 ```bash
 for f in episodes/*.md; do printf '%s ' "$f"; awk '/^## Fact check/{p=1;next} p&&/^- /&&!/✓ Confirmed/{c++} END{print c+0}' "$f"; done
@@ -112,8 +112,35 @@ Before you finish a piece of work:
 
 1. `python3 tools/check_snippets.py` reports 0 problems, and `node tools/qr-links.mjs`
    leaves `git status` unchanged (or you commit what it changed).
-2. Update [STATUS.md](STATUS.md): move items between *Remaining* and *Done*, update the
-   episode table, and add one dated line to the work log saying what changed and what you
-   left unfinished.
+2. Update [TASKS.md](TASKS.md) with `tl` (see "Work tracking"): tick what you finished with
+   evidence, note what you left unfinished, and update the episode table's counts.
 3. Don't commit `build/` or anything outside the repository's purpose. Commit only when
    asked.
+
+## Work tracking
+
+Work is tracked in [TASKS.md](TASKS.md), a
+[Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md) list:
+the only record of what is done, in progress and left. Scripts, snippets and production notes hold the design; tasks link to them. Run the command line as `npx --yes github:curtcox/todo#v0.1.0` (below
+as `tl`). Use it instead of editing the list by hand when it can make the change:
+its edits are read back and refused if anything else would change.
+
+1. At the start, `tl next --who claude` lists what you can do (a hook prints it).
+   `tl show REF` explains a task.
+2. Before working on a listed task, claim it: `tl start REF --who claude`. Commit
+   the claim on its own.
+3. Add a note for the next session only when there is something it needs:
+   `tl note REF "…"`, one line.
+4. Finish with evidence, in the commit with the work: `tl done REF --note "…"`.
+   Or give it back with a reason: `tl release REF --who claude --note "…"`. Name
+   the task's `^id` in the commit message.
+5. New work found along the way: `tl add "Title" [fields]`, with `after:` or
+   `needs:` if it waits on something. Don't start it unless asked.
+
+- Never tick a task assigned to someone else, or tagged `#external`; add a note
+  instead. Tasks needing secrets, dashboards, payment or legal decisions are
+  `who:curt`: prepare what can be prepared in code, then say what is left.
+- Never use `--force` to get past a refusal without saying why in a note.
+- Steps within one session stay in the session's own todo list, not here.
+- Never put secrets in the list. Name what is needed: `needs:"npm token"`.
+- CI runs `tl check --strict`, so the list must stay free of warnings.
