@@ -87,6 +87,7 @@ All eleven scripts are written and pass the checker.
 - [ ] Freeze snippets, stage them and upload to hashbin.org with one long retention period ^qr-upload needs:ops,decide who:curt after:script-lock
   `node tools/qr-links.mjs --upload`, then upload `build/hashbin-upload/`.
   The director chooses the account and the retention period.
+  Owner 2026-12-16 (asked in session): keep the snippets for 10 years (120 months)
 - [ ] Confirm every QR payload is stored ^qr-stored after:qr-upload
   `node tools/qr-links.mjs --check` until every row is stored; it is rate-limited, so be patient.
   As of 2026-11-13 the check reported payloads MISSING.
@@ -170,5 +171,6 @@ All eleven scripts are written and pass the checker.
 
 ## Housekeeping
 
-- [ ] Pick one snippet size limit ^snippet-limit needs:decide who:curt
+- [ ] Pick one snippet size limit ^snippet-limit needs:python
   The series bible says under about 1,500 bytes; `check_snippets.py` enforces 2,000 (`MAX_BYTES`).
+  Owner 2026-12-16 (asked in session): 1,500 bytes. Trim snippets/ep09/03-tiny-money-type.py (1,517) and lower MAX_BYTES
