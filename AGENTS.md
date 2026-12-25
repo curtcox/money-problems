@@ -7,7 +7,7 @@ leave the repository in a state the next agent can pick up.
 ## What this is
 
 **Money Problems** is an eleven-part narrated video series (a trailer plus ten
-episodes, about 15 minutes each) on why floating-point numbers are the wrong way to store
+episodes, about 4–5 minutes each) on why floating-point numbers are the wrong way to store
 money. The repository holds the *pre-production* material: scripts, runnable Python
 samples, QR-code links, a pronunciation dictionary, and the tools that keep them
 consistent. Narration is generated with ElevenLabs; graphics will be built with Manim
@@ -87,10 +87,12 @@ only when you need upload status, not as a routine check.
 - **Narration** is only the `>` lines, written to be spoken: no symbols, numbers spelled
   out when ambiguous, long decimals described. `<break time="…" />` is the only markup.
 - **Disclosure text** must agree in three places: README "How this series was made",
-  episode 1 segment 1.8, and each published video description.
+  episode 1 segment 1.6, and each published video description.
 - **No impersonation or borrowed imagery.** Don't use 3Blue1Brown's name, logo or
   characters; no film clips, stills or posters (episode 7 is commentary only); don't clone
   or imitate any voice other than the director's own.
+- **Two or three ideas per episode**, for a viewer with no context who watches once. See "House
+  style for scripts" in the series bible before you add anything to a script.
 - **Claims are careful.** Prefer "most", "typically", "in Python" over "all". Real
   incidents, laws, films and prices go in the fact check until confirmed.
 

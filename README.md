@@ -14,26 +14,27 @@ footage, stills, posters or logos, in titles, thumbnails or graphics (see
 
 ## Audience
 
-Working developers: people who write code for a living or for fun, have probably seen
-`0.1 + 0.2` print something odd, and have never been shown why. No binary arithmetic is
-assumed; every idea is built from scratch, visually. Each episode stands on its own but
-builds on the ones before it.
+People who write a little code, or just wonder how money goes missing inside a computer.
+Assume no context: the viewer may not know what a float is, may not have seen any other
+episode, and will watch once, quickly. So each episode stands on its own, makes two or three
+points, and explains them the way you'd explain them to a friend. The rules that follow from
+this are in [series-bible.md](series-bible.md), "House style for scripts".
 
 ## Episodes
 
 | # | Title | Part | Target | QR codes |
 |---|---|---|---|---|
 | 0 | [Trailer: Ten cents that don't exist](episodes/00-trailer.md) | – | 1.5 min | 1 |
-| 1 | [The dime that doesn't exist](episodes/01-the-dime-that-doesnt-exist.md) | The problem | 14 min | 5 |
-| 2 | [Inside a double](episodes/02-inside-a-double.md) | The problem | 15 min | 5 |
-| 3 | [Where it bites](episodes/03-where-it-bites.md) | The problem | 15 min | 5 |
-| 4 | [What goes wrong](episodes/04-what-goes-wrong.md) | The problem | 15 min | 5 |
-| 5 | [Every language, the same answer](episodes/05-every-language-the-same-answer.md) | The problem | 15 min | 5 |
-| 6 | [Rounding is a policy](episodes/06-rounding-is-a-policy.md) | Living with it | 15 min | 5 |
-| 7 | [Fractions of a penny: what Office Space got right and wrong](episodes/07-fractions-of-a-penny.md) | Living with it | 15 min | 5 |
-| 8 | [Splitting the penny](episodes/08-splitting-the-penny.md) | Living with it | 14 min | 5 |
-| 9 | [Doing money right](episodes/09-doing-money-right.md) | Living with it | 15 min | 5 |
-| 10 | [When the fixes fail](episodes/10-when-the-fixes-fail.md) | Living with it | 15 min | 5 |
+| 1 | [The dime that doesn't exist](episodes/01-the-dime-that-doesnt-exist.md) | The problem | 4–5 min | 5 |
+| 2 | [Inside a double](episodes/02-inside-a-double.md) | The problem | 4–5 min | 5 |
+| 3 | [Where it bites](episodes/03-where-it-bites.md) | The problem | 4–5 min | 5 |
+| 4 | [What goes wrong](episodes/04-what-goes-wrong.md) | The problem | 4–5 min | 5 |
+| 5 | [Every language, the same answer](episodes/05-every-language-the-same-answer.md) | The problem | 4–5 min | 5 |
+| 6 | [Rounding is a policy](episodes/06-rounding-is-a-policy.md) | Living with it | 4–5 min | 5 |
+| 7 | [Fractions of a penny: what Office Space got right and wrong](episodes/07-fractions-of-a-penny.md) | Living with it | 4–5 min | 5 |
+| 8 | [Splitting the penny](episodes/08-splitting-the-penny.md) | Living with it | 4–5 min | 5 |
+| 9 | [Doing money right](episodes/09-doing-money-right.md) | Living with it | 4–5 min | 5 |
+| 10 | [When the fixes fail](episodes/10-when-the-fixes-fail.md) | Living with it | 4–5 min | 5 |
 
 Topics that earned their own episode beyond the core questions: the anatomy of a
 double (2), rounding modes and rounding rules (6), allocation (8), and the ways the
@@ -50,13 +51,14 @@ Each episode is a sequence of numbered segments (`### 3.4 Title · ≈ 1:30`). I
   ` ```python ` blocks are always excerpts of the episode's QR snippets, so viewers can scan
   and find the same lines. ` ```output ` blocks are excerpts of what those snippets print.
   Code in other languages (episode 5) is on screen only; it has no QR code.
-- **QR qNN-MM** lines say when to show a QR code and for how long.
+- **QR qNN-MM** lines say when to show a QR code and for how long, or that it is on the
+  closing QR wall only.
 - Lines starting with `>` are **narration**, the only text sent to ElevenLabs.
 - Each episode ends with **Fact check before recording**: claims that the snippets don't
   prove, with where to confirm them.
 
-Durations are the measured lengths of the narrated segment renders (before narration they
-were estimates at 145 words per minute; the voice reads faster, about a fifth shorter).
+Durations are estimates at 180 words per minute, the speed measured from the voice's first
+narration, until the current scripts are narrated and rendered.
 `node tools/extract-narration.mjs` reports the narrated word count per segment.
 
 ## Voice and narration
@@ -170,7 +172,7 @@ Text-to-speech reads names from code as ordinary English words, so the words you
 may be pronounced differently than programmers would say them.
 ```
 
-Episode 1, segment 1.8 says the same thing in narration, and the credits card at the end of
+Episode 1, segment 1.6 says the same thing in narration, and the credits card at the end of
 every episode (`production/credits.py`) shows it. Keep all of them in agreement.
 
 ## Files
