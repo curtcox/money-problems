@@ -80,6 +80,7 @@ All eleven scripts are written and pass the checker.
   - [ ] Episode 8: Splitting the penny ^script-lock-ep8
   - [ ] Episode 9: Doing money right ^script-lock-ep9
   - [ ] Episode 10: When the fixes fail ^script-lock-ep10
+- [/] Rework every script for a viewer with no context who watches once: 2-3 ideas each, plain talk ^script-simplify who:claude
 
 ## Code samples and QR codes
 
