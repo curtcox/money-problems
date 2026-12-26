@@ -5,6 +5,10 @@ per script segment (`Segment_1_5` is segment 1.5, `Segment_4_10` is 4.10). Shot 
 comments (`[V1.5b]`) match the **Visual.** notes in `../episodes/`. The trailer (`ep00.py`) is
 the template; `motifs.py` is a contact sheet of the recurring visuals.
 
+> **The scenes don't match the scripts yet.** The scripts were cut to two or three ideas each
+> in December 2026, so segment numbers and phrases changed, and `render.py` stops at the first
+> `self.at('phrase')` the narration no longer says. See "Re-cutting to the shorter scripts".
+
 ## Requirements
 
 - Manim Community 0.22 (`manim --version`) and ffmpeg.
@@ -81,6 +85,27 @@ applied to the spoken text, so don't pick an `at` phrase containing an aliased w
 - Keep text inside the frame (`fit`), at least 18 pt at 1080p equivalent (font_size ≥ 18),
   and never let two pieces of text overlap.
 - No film imagery, logos, or real coin and banknote designs: coins are plain gold discs.
+
+## Re-cutting to the shorter scripts
+
+Which existing scene each new segment can start from. All of them need their `self.at` phrases
+re-placed, and most need shots removed. "New" means no existing scene fits. The Episode notes
+below, and the narration audio in `build/`, still describe the longer scripts. Delete
+this section when the scenes match again (`^scene-recut` in TASKS.md).
+
+| Ep. | New segment ← existing scene |
+|---|---|
+| 0 | 0.1 ← 0.1 (two of its four surprises) · 0.2 ← 0.2 (shorter montage) |
+| 1 | 1.1 ← 1.1 · 1.2 ← 1.2 · 1.3 ← 1.3, with a new 10¢ build · 1.4 ← 1.5 and 1.7 · 1.5 ← 1.6 · 1.6 ← 1.9, with 1.8's disclosure |
+| 2 | 2.1 ← 2.1 · 2.2 new (calculator) · 2.3 ← 2.4 and 2.5 · 2.4 ← 2.6 · 2.5 ← 2.9 |
+| 3 | 3.1 ← 3.3 (cart) · 3.2 ← 3.1 · 3.3 ← 3.3 (number line) · 3.4 ← 3.4 · 3.5 ← 3.9 |
+| 4 | 4.1 ← 4.1 and 4.2 · 4.2 ← 4.4 · 4.3 ← 4.6 · 4.4 ← 4.8 · 4.5 ← 4.10 |
+| 5 | 5.1 ← 5.1 · 5.2 ← 5.2 and 5.3 · 5.3 ← 5.5 · 5.4 ← 5.9 · 5.5 ← 5.10 |
+| 6 | 6.1 ← 6.1 · 6.2 ← 6.4 · 6.3 ← 6.3 · 6.4 ← 6.5 · 6.5 ← 6.8 and 6.7 |
+| 7 | 7.1 ← 7.1 · 7.2 ← 7.2 and 7.3 · 7.3 ← 7.5 and 7.6 · 7.4 ← 7.7 · 7.5 ← 7.10 |
+| 8 | 8.1 ← 8.1 · 8.2 ← 8.3 · 8.3 ← 8.5 · 8.4 ← 8.8 · 8.5 ← 8.9 |
+| 9 | 9.1 ← 9.1 · 9.2 ← 9.2 · 9.3 ← 9.3 and 9.4 · 9.4 ← 9.7 · 9.5 ← 9.9 and 9.8 |
+| 10 | 10.1 ← 10.1 · 10.2 ← 10.4 · 10.3 ← 10.5 · 10.4 ← 10.8 · 10.5 ← 10.10 and 10.6 |
 
 ## Episode notes
 

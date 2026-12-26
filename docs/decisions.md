@@ -10,3 +10,8 @@ Record decisions that later work depends on, with the date.
   ManimOnline video series' pipeline (render.py, narrate.py, credits card). No TeX: all
   text is `Text`. The disclosure now credits Claude with animation code and production
   tooling too (README and the credits card; segment 1.8's narration names no roles).
+- 2026-12-25: Scripts are for a viewer with no context who watches once, quickly: two or
+  three ideas per episode, explained as if to a friend, with punchy lines saved for a few big
+  moments (director's brief). Episodes went from about 1,750 to about 740 words. No snippet
+  changed; QR codes outside an episode's ideas appear only on its QR wall. The disclosure
+  narration moved from segment 1.8 to 1.6.

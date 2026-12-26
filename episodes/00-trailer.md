@@ -9,59 +9,47 @@
 
 ## Script
 
-### 0.1 Four surprises · ≈ 0:38
+### 0.1 Two surprises · ≈ 0:47
 
-**Visual.** [V0.1a] Black canvas. A console panel types the first line of q00-01 and
-its result appears: `0.30000000000000004`. The trailing `4` pulses `RED`. [V0.1b] Hard
-cut: a gold cent icon drops into a jar, then again and again, faster, until a counter
-reads "1,000,000 cents". The console prints `10000.000000171856`; the tail after
-`10000.` glows `RED`. [V0.1c] Hard cut: a price tag reading "$1.15" slides into a box
-labelled "× 100, keep the whole part"; out comes "114¢". A single penny rolls off the
-right edge of the frame. [V0.1d] Hard cut: `round(2.675, 2)`; the console prints `2.67`.
-A small question mark sits over the 7.
+**Visual.** [V0.1a] Black canvas. A gold "10¢" coin and a gold "20¢" coin slide together.
+A console panel prints the first line of q00-01, `0.30000000000000004`. The trailing `4`
+pulses `RED`. [V0.1b] Hard cut: a price tag reading "$1.15" slides into a box labelled
+"× 100, keep the whole part"; out comes "114¢". A single penny rolls off the right edge of
+the frame. [V0.1c] The console prints the second line. Hold, with nothing else moving, while
+the QR code is up.
 
 **On screen**
 
 ```output
 0.10 + 0.20         = 0.30000000000000004
-a million cents     = 10000.000000171856
 int(1.15 * 100)     = 114
-round(2.675, 2)     = 2.67
 ```
 
-**QR q00-01** appears at [V0.1d], 8 seconds. Caption: "q00-01 · Four surprises".
+**QR q00-01** appears at [V0.1c], 8 seconds. Caption: "q00-01 · Four surprises".
 
-> Ten cents plus twenty cents. <break time="0.5s" /> Zero point three, then fifteen zeros, then a four.
+> Say you ask a computer to add ten cents and twenty cents. You'd expect thirty cents. In Python, a very popular programming language, you get zero point three, then fifteen zeros, and then a four.
 >
-> Add one cent to a total, a million times. You should have exactly ten thousand dollars. You have ten thousand dollars and a sliver.
+> Okay, that's a tiny error. So try another one. Take a price of one dollar and fifteen cents, and turn it into cents by multiplying by a hundred and keeping the whole part. Lots of real programs do exactly that. You should get a hundred and fifteen. You get a hundred and fourteen. <break time="0.5s" /> A whole cent is gone.
 >
-> Turn a dollar fifteen into cents, the way a lot of real code does it, and you get one hundred and fourteen. <break time="0.4s" /> A cent just walked away.
->
-> And round two point six seven five to two places. <break time="0.4s" /> Two point six seven.
->
-> None of these is a bug in Python. You would get the same answers in JavaScript, Java, C, and almost everywhere else. Scan the code in the corner and try them yourself.
+> The computer isn't broken. This is how computers normally store numbers with a decimal point, and most prices don't quite fit. You can try it yourself. Scan the square code in the corner with your phone, and the program opens in your browser.
 
-### 0.2 The series · ≈ 0:39
+### 0.2 The series · ≈ 0:42
 
 **Visual.** [V0.2a] The title "Money Problems" writes itself, with the subtitle "why
-floating point can't count your cents". [V0.2b] A fast montage of the series' recurring
-visuals, each with its episode number: the cent grid lighting four green cells (1), a
-number line whose ticks spread apart as it slides right (2), a risk map with a red
-hotspot (3), a ledger whose balance scale tips by one cent (4), a row of language names
-all printing the same digits (5), a number line with eight rounding arrows (6), a penny
-sliced into thin slivers dropping into a hidden jar (7), a $100 bill splitting into three
-stacks with one stray penny (8), a checklist ticking itself (9), and a decimal sign
-cracking under a "1/3" (10). [V0.2c] End card: "Episode 1 · The dime that doesn't exist".
+floating point can't count your cents". [V0.2b] Four of the series' visuals, one at a time,
+each on screen long enough to read: a shopping cart whose total says "$50.00" next to "Add
+$0.00 more for free shipping"; a loan statement with a "PAID IN FULL" stamp stopped in
+mid-air; a penny sliced into slivers dropping into a jar; a checklist with three boxes
+ticking themselves. [V0.2c] End card: "Episode 1 · The dime that doesn't exist".
 
-> In this series, we'll find out why. Why your computer cannot store ten cents, and what it stores instead. Where that tiny error turns into real money, and what it costs when it does. Why nearly every programming language gives the same strange answers.
+> This series is about why that happens, and what to do about it. We'll start with why a computer can't store ten cents. Then we'll see how an error that small turns into real trouble, like a store that won't give you free shipping, or a loan that's paid off but won't close. We'll even check the math behind the scheme in the movie Office Space.
 >
-> Then we'll get practical. How rounding really works, and why it's a policy rather than a fact of arithmetic. What the movie Office Space got right, and wrong, about fractions of a penny. How to split a bill so that it always adds up. And how to handle money correctly, including the ways the usual fixes still go wrong.
+> And then we'll fix it. There are a few simple habits that keep money exact, and we'll look at where those can trip you up too.
 >
-> It starts with one small coin, and one simple question. <break time="0.5s" /> Why doesn't ten cents exist?
+> The videos are short, and you don't need to know any of this already. The first one starts with a simple question. <break time="0.5s" /> Why can't a computer store a dime?
 
 ## Fact check before recording
 
-- 0.1: "the same answers in JavaScript, Java, C": `0.1 + 0.2` prints 0.30000000000000004
-  in JavaScript and Java (C needs `%.17g`; episode 5 shows each). The analogous
-  operations give the same results: `Math.trunc(1.15 * 100)` is 114 and
-  `(2.675).toFixed(2)` is "2.67" in JavaScript. Verified with Node.
+- 0.1: "Lots of real programs do exactly that" (multiply by 100 and truncate) is a general
+  observation; keep it unquantified. `Math.trunc(1.15 * 100)` is also 114 in JavaScript
+  (checked with Node).

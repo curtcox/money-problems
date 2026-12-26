@@ -5,10 +5,12 @@ what is done and what remains. Agents: see "Work tracking" in [AGENTS.md](AGENTS
 Decisions are in [docs/decisions.md](docs/decisions.md); the work log up to 2026-11-20 is in
 [docs/work-log.md](docs/work-log.md). `@curt` is the director.
 
-Last updated: 2026-11-20.
+Last updated: 2026-12-25.
 
 Pre-production writing is complete in draft: all eleven scripts and all 51 QR snippets
-exist, and `tools/check_snippets.py` passes with 0 problems. Graphics are built in draft:
+exist, and `tools/check_snippets.py` passes with 0 problems. The scripts were cut to two or
+three ideas each on 2026-12-25 (`^script-simplify`), and the graphics and narration still
+follow the longer versions (`^scene-recut`, `^renarrate`). Graphics are built in draft:
 `production/` holds Manim Community scenes for the trailer and all ten episodes, one Scene
 per segment. Narration audio exists for every segment (ElevenLabs, "Curt Cox 2"), and every
 episode renders and stitches at 480p15 with its soundtrack (`render.py N -ql`), each beat
@@ -21,17 +23,17 @@ episode's **Fact check before recording** list (recount with the command in AGEN
 
 | # | Episode | Snippets | Open fact checks | Words |
 |---|---|---|---|---|
-| 0 | Trailer | 1 ✓ | 1 | 229 |
-| 1 | The dime that doesn't exist | 5 ✓ | 4 | 1,719 |
-| 2 | Inside a double | 5 ✓ | 7 | 1,725 |
-| 3 | Where it bites | 5 ✓ | 8 | 1,664 |
-| 4 | What goes wrong | 5 ✓ | 5 | 1,740 |
-| 5 | Every language, the same answer | 5 ✓ | 13 | 1,922 |
-| 6 | Rounding is a policy | 5 ✓ | 12 | 1,716 |
-| 7 | Fractions of a penny | 5 ✓ | 11 | 1,774 |
-| 8 | Splitting the penny | 5 ✓ | 5 | 1,671 |
-| 9 | Doing money right | 5 ✓ | 6 | 1,736 |
-| 10 | When the fixes fail | 5 ✓ | 11 | 1,885 |
+| 0 | Trailer | 1 ✓ | 1 | 257 |
+| 1 | The dime that doesn't exist | 5 ✓ | 6 | 845 |
+| 2 | Inside a double | 5 ✓ | 5 | 701 |
+| 3 | Where it bites | 5 ✓ | 5 | 728 |
+| 4 | What goes wrong | 5 ✓ | 5 | 788 |
+| 5 | Every language, the same answer | 5 ✓ | 8 | 701 |
+| 6 | Rounding is a policy | 5 ✓ | 7 | 698 |
+| 7 | Fractions of a penny | 5 ✓ | 5 | 713 |
+| 8 | Splitting the penny | 5 ✓ | 4 | 757 |
+| 9 | Doing money right | 5 ✓ | 3 | 759 |
+| 10 | When the fixes fail | 5 ✓ | 5 | 716 |
 
 Script stages: **Draft** (written, passes the checker) → **Reviewed** (`^script-review`) →
 **Locked** (`^script-lock`: fact checks closed, snippets frozen for QR upload). Snippets ✓
@@ -59,15 +61,20 @@ All eleven scripts are written and pass the checker.
   - [ ] Episode 8: Splitting the penny ^script-review-ep8 needs:review who:curt
   - [ ] Episode 9: Doing money right ^script-review-ep9 needs:review who:curt
   - [ ] Episode 10: When the fixes fail ^script-review-ep10 needs:review who:curt
-- [ ] Close the 83 open fact-check items ^fact-checks
+  Review the shorter scripts of 2026-12-25 (^script-simplify); the longer drafts are in git history before that.
+- [ ] Close the 54 open fact-check items ^fact-checks
   Counts per episode are in the table above. Most can be settled by running code or citing a primary source; some need the director.
   - [ ] Episode 5: run `0.1 + 0.2` with each installed toolchain and confirm the on-screen output; check the TC39 Decimal proposal's current stage ^fact-ep5
     JavaScript, Java, C, Go, Rust, Ruby, Swift, SQLite.
+    2026-12-25: the TC39 Decimal claim was cut from the script; only the toolchain runs are left.
   - [ ] Episode 7: watch *Office Space* and confirm film details ^fact-ep7 needs:review who:curt
     Amount, timeline, characters, *Superman III* reference.
+    2026-12-25: the script no longer mentions Superman III or names the characters.
   - [ ] Episodes 9 and 10: confirm error-message text and seeded output on Python 3.14 in Python Online ^fact-ep9-10
+    2026-12-25: the error messages were cut from the scripts; only q09-05's seeded output is left.
   - [ ] Historical and legal claims in episodes 4, 6 and 8 ^fact-history
     Vancouver Stock Exchange, Patriot missile, Canadian penny, EU Regulation 1103/97, Alabama paradox.
+    2026-12-25: the Patriot missile and Canadian penny were cut from the scripts; Vancouver, the EU regulation and Alabama are left.
 - [ ] Lock each script once its fact checks are closed ^script-lock after:fact-checks,script-review
   - [ ] Episode 0: Trailer ^script-lock-ep0
   - [ ] Episode 1: The dime that doesn't exist ^script-lock-ep1
@@ -80,6 +87,8 @@ All eleven scripts are written and pass the checker.
   - [ ] Episode 8: Splitting the penny ^script-lock-ep8
   - [ ] Episode 9: Doing money right ^script-lock-ep9
   - [ ] Episode 10: When the fixes fail ^script-lock-ep10
+- [x] Rework every script for a viewer with no context who watches once: 2-3 ideas each, plain talk ^script-simplify who:claude done:2026-12-25
+  All eleven rewritten to 2-3 ideas, about 740 words each; check_snippets.py reports 0 problems, no snippet or QR link changed; a cold read of the narration alone was done and its findings fixed.
 
 ## Code samples and QR codes
 
@@ -102,6 +111,9 @@ All eleven scripts are written and pass the checker.
 - [x] Segment timings in the scripts' headings set from the narrated renders ^segment-timings done:2026-11-20
 - [ ] Listen for mispronounced code names and other slips; extend `pronunciations.pls` and re-run `narrate.py` for the affected segments ^listening-pass needs:review who:curt
   By ear. Running `narrate.py` spends ElevenLabs credits: director's go-ahead.
+  The existing audio is of the longer scripts; wait for ^renarrate.
+- [ ] Narrate the shorter scripts ^renarrate needs:ops who:curt after:script-review
+  `python3 tools/narrate.py N`: every segment changed, about 42,000 characters in all; spends ElevenLabs credits. The first narration ran at 180 words per minute, which is quick for a viewer who watches once.
 
 ## Graphics
 
@@ -123,6 +135,7 @@ All eleven scripts are written and pass the checker.
   - [ ] Episode 8: Splitting the penny ^graphics-review-ep8 needs:review who:curt
   - [ ] Episode 9: Doing money right ^graphics-review-ep9 needs:review who:curt
   - [ ] Episode 10: When the fixes fail ^graphics-review-ep10 needs:review who:curt
+  The 480p renders follow the longer scripts that ^script-simplify replaced; wait for ^scene-recut.
 - [ ] Render each episode at 1080p, watch it end to end and check it ^render-1080p after:graphics-review
   `render.py N` (hours per episode); check that beats land on their phrases, then run `check_holds.py N 1080p60` and `check_qr.py --wall N`.
   At 480p with narration, every card already holds 8 s.
@@ -139,6 +152,8 @@ All eleven scripts are written and pass the checker.
   - [ ] Episode 10: When the fixes fail ^render-1080p-ep10
 - [ ] Thumbnails ^thumbnails
   No film imagery, no 3Blue1Brown branding.
+- [ ] Re-cut the scenes to the shorter scripts ^scene-recut who:claude after:script-review
+  Until then render.py stops at the first cue phrase that's gone. production/README.md, "Re-cutting to the shorter scripts", maps each new segment to the scene to start from.
 
 ## Publishing
 
