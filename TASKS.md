@@ -109,7 +109,7 @@ All eleven scripts are written and pass the checker.
   `python3 tools/narrate.py N`, about 101,500 characters, into `build/narration/audio/` (gitignored), with `durations.json`.
   `narrate.py` applies `pronunciations.pls` itself and skips unchanged segments, so a script edit regenerates only the segments it touches.
 - [x] Segment timings in the scripts' headings set from the narrated renders ^segment-timings done:2026-11-20
-- [ ] Listen for mispronounced code names and other slips; extend `pronunciations.pls` and re-run `narrate.py` for the affected segments ^listening-pass needs:review who:curt
+- [ ] Listen for mispronounced code names and other slips; extend `pronunciations.pls` and re-run `narrate.py` for the affected segments ^listening-pass needs:review who:curt after:renarrate
   By ear. Running `narrate.py` spends ElevenLabs credits: director's go-ahead.
   The existing audio is of the longer scripts; wait for ^renarrate.
 - [ ] Narrate the shorter scripts ^renarrate needs:ops who:curt after:script-review
@@ -122,7 +122,7 @@ All eleven scripts are written and pass the checker.
   Cent grid, float line, ledger, receipt, penny, code and console panels (`motifs.py` is a contact sheet).
 - [x] Each episode's scenes built from its **Visual.** notes, one Scene per segment ^episode-scenes done:2026-11-20
   With QR cards and closing walls; all render at 480p15. `check_qr.py` decodes all 51 cards.
-- [ ] Director review of the 480p renders ^graphics-review needs:review who:curt
+- [ ] Director review of the 480p renders ^graphics-review needs:review who:curt after:scene-recut
   `build/episodes/epNN-480p15.mp4`. Departures from the Visual notes are listed in production/README.md, "Episode notes".
   - [ ] Episode 0: Trailer ^graphics-review-ep0 needs:review who:curt
   - [ ] Episode 1: The dime that doesn't exist ^graphics-review-ep1 needs:review who:curt
