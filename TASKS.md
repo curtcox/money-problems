@@ -1,6 +1,6 @@
 # Money Problems: work
 
-The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md):
+The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.2.0/docs/formats/tasklines.md):
 what is done and what remains. Agents: see "Work tracking" in [AGENTS.md](AGENTS.md).
 Decisions are in [docs/decisions.md](docs/decisions.md); the work log up to 2026-11-20 is in
 [docs/work-log.md](docs/work-log.md). `@curt` is the director.
